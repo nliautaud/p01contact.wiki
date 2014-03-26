@@ -87,11 +87,11 @@ Multiple options have to be used in the following order :
 
 Default :
 
-  (% contact %)
+    (% contact %)
 
 Default with two custom recipients :
 
-  (% contact : recipient@domain.ext, other@domain.ext %)
+    (% contact : recipient@domain.ext, other@domain.ext %)
 
 A custom minimal one :
 
@@ -100,14 +100,14 @@ A custom minimal one :
 A custom big one :
 
     (% contact : address@domain.ext, another@domain.ext,
-             subject => About this script,
+             subject => "About this script",
              email!,
              textarea "How old is born Napoléon?",
              phone,
              radio "Do you like this script?" = "Yes" selected | "No", 
              website,
              select = "One" selected | "Two" | "Three" | "Four" | "Five" ,
-             message = Say something!,
+             message! = "Say something",
              password = tomato,  
              captcha, 
              askcopy %)
