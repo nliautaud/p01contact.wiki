@@ -1,4 +1,4 @@
-The minimum tag create a form using the default fields and target email defined in [settings].
+The minimum tag create a form using the default fields and target email defined in [settings](settings).
 
     (% contact %)
 
