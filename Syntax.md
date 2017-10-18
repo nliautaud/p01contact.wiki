@@ -1,3 +1,7 @@
+> ***
+> This page may not reflect the latest version. See https://github.com/nliautaud/p01contact/releases for the latest changelog.
+> ***
+
 The minimum tag create a form using the default fields and target email defined in [settings](settings).
 
     (% contact %)
