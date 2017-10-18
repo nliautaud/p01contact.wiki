@@ -1,3 +1,7 @@
+> ***
+> This page may not reflect the latest version. See https://github.com/nliautaud/p01contact/releases for the latest changelog.
+> ***
+
 The configuration panel containing the following settings is displayed using :
 
 ```php
