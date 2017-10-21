@@ -1,61 +1,79 @@
-> ***
-> This page may not reflect the latest version. See https://github.com/nliautaud/p01contact/releases for the latest changelog.
-> ***
-
 The configuration panel containing the following settings is displayed using :
 
 ```php
 echo $p01contact->panel();
 ```
 
-In GetSimple, access it from the admin panel, in the _Plugins_ tab.
+In GetSimple, access it from the admin panel, in the *Plugins* tab.
 
-## Enable
+# General configuration
 
-When disabled, the forms are displayed and all the process are executed (fields verifications, etc...) but finally, instead of sending the mail a message "Plugin disabled" is displayed.
+| Setting | Description |
+|--|--|
+| *Default emails* | One ore more email addresses, separated by commas, that will receive mails from every forms.
+| *Language* | Define the global language used in forms. See [translation](translation).
+| *Messages minimum length* | Minimum number of characters to write in `message` fields to be valid.
+| *Default parameters* | Parameters used for default forms. See [syntax](syntax).
+| *Separator* | Character separating parameters in the [syntax](syntax). Comma by default. You may want to use a less-common character if you need commas inside the parameters.
+| *Logs number* | Maximum number of entries to keep on logs.
 
-## Default email
+## Default language and form language
 
-Email used for default forms. Prevails to the one defined in code.
+The default global language is English, or may be set trough code : in GetSimple, the global default language is the system one.
 
-A default email defined trough code, as in the following example, may be indicated in italic below. In GetSimple, this is for example set to the admin email.
-
-```php
-$p01contact->default_email = 'email@domain.ext';
-```
-
-To send a mail, a form need at least one valid email address defined in the tag, in code or in settings. 
-
-## Language
-
-The language used in forms. Prevails to the one defined in code.
-List of existing translations, those beginning with "~" are partially translated.
-
-The default language is English, or may be set trough code as in the following example. in GetSimple, this is defined according to the CMS language settings.
+Each form can override this setting and be defined to a specific language.
 
 ```php
-$p01contact->default_lang = 'fr';
+$p01contact = new P01contact();
+$p01contact->default_lang = 'ru';
+
+$form = new P01contactForm($p01contact);
+$form->lang = 'fr';
 ```
 
-## Messages minimum length
+In tags [syntax](syntax) : 
 
-Minimum number of characters to write in message fields to be valid.
+    (% contact fr %)
 
-This setting does not affect the textarea fields.
+# Fields checklists
 
-## Default parameters
+These options allows to define required or prohibited terms for specific fields types.
 
-This setting let you defining the form structure used when no structure has been set in tag, in other words default tags.
+The first field indicates the field type, for example `email`, the second input define the rule type : 
 
-Use the form construction syntax described above.
+- `Blacklist` : prohibited values that must not be present in the given field.
+- `Whitelist` : possible values required for the given field.
 
-## Fields checklists
+The last field contains the list of terms, separated by commas.
 
-Blacklist : indicating values that must not be present in the field to send email.\\ 
-Whitelist : indicating possibles values required for the field to send email.
+# Security
 
-All values must be separated by commas.
+These options allow to configure the security mechanisms included by default or to setup additional measures.
 
-## Debug mode
+| Setting | Description |
+|--|--|
+| *Use hidden honeypot field* | Add to every forms a hidden field that should not be filled. Humans won't see it, but most spam bots will fell in the trap.
+| *Minimum time after page load* | Minimum number of seconds between a page load and a form submission. Fellow humans need at least a few seconds to read, fill and submit a form. Robots don't.
+| *Minimum time between two submissions* | Minimum number of seconds between two form submissions.
+| *Maximum submissions by hour* | Maximum number of submissions every hour.
 
-The debug mode disable mail sending and display p01-contact object data structure. If a form is posted, it display data sent and the email that would have been sent.
+The system will also detect and prevent the user to send again a submitted form (ex. reloading the page).
+
+The native anti-spam and anti-error mechanisms should prevent all undesirable submissions. If you need a higher level of security you can insert a Google reCaptcha by using a `captcha` field and defining the public and secret keys.
+
+# Debug mode
+
+These settings may be useful for debugging.
+
+| Setting | Description |
+|--|--|
+| *Disable all forms* | Disable mail sending, without hiding the contact forms.
+| *Debug mode* | Disable mail sending, display p01contact health checks, data structures, data sent by POST and the email that would have been sent. Don't active that on production website!
+
+The debug data can be shown with : 
+
+```php
+$p01contact->debug();
+```
+
+In GetSimple, this data is displayed before the page content.
