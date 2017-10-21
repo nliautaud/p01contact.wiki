@@ -1,7 +1,3 @@
-> ***
-> This page may not reflect the latest version. See https://github.com/nliautaud/p01contact/releases for the latest changelog.
-> ***
-
 This page describe the tags syntax that can be parsed from text, for exemple from CMS pages content. Each tag generates a distinct functional form.
 
     This is a default contact form :
