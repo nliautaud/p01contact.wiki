@@ -2,92 +2,90 @@
 > This page may not reflect the latest version. See https://github.com/nliautaud/p01contact/releases for the latest changelog.
 > ***
 
-The minimum tag create a form using the default fields and target email defined in [settings](settings).
+This page describe the tags syntax that can be parsed from text, for exemple from CMS pages content. Each tag generates a distinct functional form.
 
+    This is a default contact form :
+    
     (% contact %)
+    
+    Simple.
 
-Parameters may be defined after a colon, separated by commas.
+Parameters are separated by commas and listed after a semicolon. 
 
-    (% contact : parameter %)
     (% contact : parameter, parameter, ... %)
+    (% contact : 
+        parameter,
+        parameter,
+        ...
+    %)
 
-You can thus add form recipients by indicating email addresses.
+Parameters can be email addresses or fields. 
 
-    (% contact : address@domain.ext %)
     (% contact : address@domain.ext, another@domain.ext, ... %)
-
-Construct a custom form by adding parameters specifying field types.
-
     (% contact : field, field, field, ... %)
+    (% contact : address@domain.ext, field, field, ... %)
 
-By replacing ''field'' by valid fields types and/or fields options.
+If you don't specify addresses, the form will use the default ones defined in [settings](settings).
+If you don't specify fields, the form will use the default ones defined in [settings](settings).
 
-There is two sorts of fields types : the specials and the generals.
+# Form-specific language
 
-## Fields types
+The word `contact` may be followed by a two-letters language code to set the form language. Known fields and messages will be translated (see [i18n](i18n)).
 
-Specials types, doing specific actions :
+    (% contact fr %)
 
-* ``name`` : a text field used as source name in email. Default : _Anonymous_.
-* ``email`` : a text field with email format verification, used as source address in email. Default : _anonymous_.
-* ``subject`` : a text field used as subject in email. Default : _(No subject)_.
-* ``phone`` : a text field with phone number format verification.
-* ``website`` : a text field with web address format verification.
-* ``message`` : a text area with minimum text length verification.
-* ``captcha`` : a capcha image with text field entry verification.
-* ``fieldcaptcha`` : a simple capcha system. Add a field with the mention _do not fill this field_. If the field is filled, it's a robot. :p
-* ``password`` : a text field with input value verification.
-* ``askcopy`` : a checkbox allowing the user to receive a copy of the email.
+# Fields types
 
-General fields types to gather various information indicated in the received mail.
+Any standard field type will be displayed accordingly on the form and will report its value in the received email.
 
-* ``text`` : a text field, for short information (one line).
-* ``textarea`` : a textarea field, for longer information (multi-line).
-* ``checkbox`` : one or more check boxes and labels. Several may be checked.
-* ``radio`` : one or more radio buttons and labels. Only one may be checked.
-* ``select`` : a drop down list with defined values.
+| Standard fields types ||
+|--|--|
+| `text` | one-line text field
+| `textarea` | multi-line text area
+| `checkbox` | one or more check boxes and labels
+| `radio` | one or more radio buttons and labels
+| `select` | drop down list with defined values
+| `email`, `url`, `tel`,<br>`date`, `month`, `week`, `time`,<br>`number`, `color`, `range`, `search` | HTML5 inputs
 
-Unknown/other fields types will be displayed as a solitary label that may be used to create separation texts or custom titles using CSS.
+Modern browsers will provide suitable fields inputs and validate their content. Some of them are also validated server-side like `email`, `url` and `tel`.
 
-    (% contact : answer "This is an answer", response "This is the response" %)
+Some fields types will have an additional behavior :
 
-``` css
-/* apply to every fields */
-.p01-contact .field{margin:5px;}
-/* those are known fields */
-.p01-contact .text{margin:5px;}
-.p01-contact .captcha{margin:10px;}
-/* those are user-defined fields (labels only) */
-.p01-contact .answer{color:red;}
-.p01-contact .response{color:blue;}
-```
+| Special fields types ||
+|--|--|
+| `name` | a text field used as source name in the received email.
+| `email` | is used as source address in the received email.
+| `subject` | a text field used as subject in the received email.
+| `askcopy` | a checkbox allowing the user to receive a copy of the email.
+| `message` | textarea with a minimum text length that can be defined in [settings](settings).
+| `captcha` | a Google reCapcha field (must be configured in the [settings](settings)).
+| `password` | password field with required input server side verification. 
 
-## Fields options
+# Fields options
 
 The field options are defined after the field type, to customize it.
 
-* ``!`` : an exclamation mark define the field as required. A required field left empty will display a "This field is required" error. 
-* ``"`` : some text between quotes define a custom field label.
-* ``=`` : some text after an equality symbol add a pre-filled value. For ``password`` field it define the required value. 
-* ``=>`` : some text after an arrow symbol define a locked value. 
+| Symbol | Description | Note | Example |
+|--|--|--|--|
+| `!` | *Required field* | A required field left empty will display a "required" error. | `email!`
+| `"..."` | *Custom label* | Will replace the default one. |  `email "Your email"`
+| `(...)` | *Description* | Shown next to the label. |  `message (please be polite)`
+| `= ...` | *Default value* or<br>*Required value* | The value will be pre-filled when it makes sense. |  `name = Jean-Claude`<br>`password = secret1234`
+| `=< ...` | *Placeholder value* | Shown when the field is empty. | `email =< name@domain.com`
+| `=> ...` | *Locked value* | The field value will be set and not editable. | `subject => Love enquiries`
 
-Examples
+Checkbox, radio and select fields default value may have multiple options separated by vertical bars. By using a semicolon next to an option, you can define the selected one(s).
 
-    fieldtype!             required
-    fieldtype "text"       custom label
-    fieldtype = value      pre-filled value / password required value
-    fieldtype => value     locked value
-
-The multiple values or locked values of checkbox, radio or select fields are separated by vertical bars. The keyword ``selected`` define the one(s) selected by default.
-
-    checkbox = "value1" selected | "value2" selected
-    select => "value1" | "value2" selected | "value3"
+    checkbox = a single option
+    checkbox = an option |: a selected option |: another selected option
+    radio = an option |: the selected option
+    select = option one | option two |: selected option three
 
 Multiple options have to be used in the following order :
 
     fieldType! "text" => value | value
 
-## Examples
+# Examples
 
 Default :
 
@@ -103,15 +101,16 @@ A custom minimal one :
 
 A custom big one :
 
-    (% contact : address@domain.ext, another@domain.ext,
-             subject => "About this script",
-             email!,
-             textarea "How old is born Napoléon?",
-             phone,
-             radio "Do you like this script?" = "Yes" selected | "No", 
-             website,
-             select = "One" selected | "Two" | "Three" | "Four" | "Five" ,
-             message! = "Say something",
-             password = tomato,  
-             captcha, 
-             askcopy %)
+    (% contact fr : 
+        address@domain.ext, another@domain.ext,
+        subject => "About this script",
+        email!,
+        textarea "How old is born Napoléon?",
+        tel,
+        radio "Do you like this script?" = Yes | No, 
+        url (Website or blog),
+        select = One | Two :| Three | Four | Five ,
+        message! = Say something,
+        password = tomato,
+        askcopy
+    %)
