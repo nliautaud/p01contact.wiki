@@ -8,7 +8,7 @@ Download or clone the repository, then place the `p01-contact/` directory in `pl
 
 ## Usage in pages
 
-Just write tags in your pages according to the [syntax].
+Just write tags in your pages according to the [syntax](syntax).
 
 ```markdown
 ---
@@ -25,7 +25,7 @@ Simple.
 
 ## Usage in themes and templates
 
-The `contact` Twig function creates contact forms. Without parameters, it will output a default form as defined in the [settings]. Parameters can be added to create form-specific structures (see [syntax]) and localization.
+The `contact` Twig function creates contact forms. Without parameters, it will output a default form as defined in the [settings](settings). Parameters can be added to create form-specific structures (see [syntax](syntax)) and localization.
 
 ```twig
 {{ contact() }}                   output the default form
