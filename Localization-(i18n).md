@@ -35,17 +35,16 @@ Bundled languages :
 
 The languages files are located in the `lang/` directory.
 
-> Up to version 1.1 the files are in `.php` format and listed in the `langs.php` file. Since 1.1 the files are in `.yml` format. The remaining PHP files are kept for reference.
-
 Each file is named as a [ISO 639-1](https://wikipedia.org/wiki/ISO_639-1) two-letters code, and contains a list of strings defined by a *string key*. For example, in the english file, the key `sent` would be associated to the string `Email sent`.
 
-The two main files that should be used as reference to populate the other languages are the `English` and `French` ones.
+The two main files that should be used as reference to populate the other languages are the `English (en)` and `French (fr)` ones.
 
 The top of the files should contain authors, modified date and compatibility information. Credit yourself here.
 
 ### On Github
 
 - Browse to https://github.com/nliautaud/p01contact/tree/master/p01-contact/lang
+> From version 1.1 language files will be defined in `YAML`. Until this version is released, prefer using the 1.1 branch and editing the translations in `yml` files : https://github.com/nliautaud/p01contact/tree/1.1/p01-contact/lang
 - Open a file and use the *Edit this file* button, or create a new file with *Create a new file*.
 - Make changes, describe your modifications and *Commit changes*.
 
