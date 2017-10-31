@@ -1,7 +1,5 @@
 [p01contact](https://github.com/nliautaud/p01contact) is natively a plugin for [Pico CMS](http://picocms.org).
 
-> This page describe features implemented from [version 1.1](https://github.com/nliautaud/p01contact/releases) of p01contact.
-
 ## Installation
 
 Download or clone the repository, then place the `p01-contact/` directory in `plugins/`.
@@ -43,13 +41,17 @@ A functional configuration panel to manage the [plugin settings](settings) can b
 {{ contact_admin('config') }}  in themes
 ```
 
+> This panel shouldn't be accessible in production by visitors or not trusted users. You can restrict this view to logged administrators by using the [Pico Users Plugin](https://github.com/nliautaud/pico-users).
+
 ![](https://github.com/nliautaud/p01contact/blob/master/images/capture_pico_settings.png?raw=true)
 
-> This panel shouldn't be accessible in production by visitors or not trusted users. You can create a specific page for this panel, restricted to logged administrators, by using [Pico Users Plugin](https://github.com/nliautaud/pico-users).
+## Debug
 
+If the *Debug* option is enabled in the [plugin settings](settings), the following tag and twig function will output a debug report.
 
-Similarly, the global debug report that are enabled with the *Debug* setting can be placed in a custom page or in theme with the following tags.
 ```
 (% contact_admin_debug %)      in pages
 {{ contact_admin('debug') }}   in themes
 ```
+
+> This panel shouldn't be accessible in production by visitors or not trusted users. You can restrict this view to logged administrators by using the [Pico Users Plugin](https://github.com/nliautaud/pico-users).
