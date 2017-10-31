@@ -38,12 +38,15 @@ The `contact` Twig function creates contact forms. Without parameters, it will o
 
 A functional configuration panel to manage the [plugin settings](settings) can be shown with the `(% contact_admin_config %)` tag and `contact_admin` Twig function.
 
-> This panel shouldn't be accessible in production by visitors or not trusted users. You can create a specific page for this panel, restricted to logged administrators, by using [Pico Users Plugin](https://github.com/nliautaud/pico-users).
-
 ```
 (% contact_admin_config %)     in pages
 {{ contact_admin('config') }}  in themes
 ```
+
+![](https://github.com/nliautaud/p01contact/blob/master/images/capture_pico_settings.png?raw=true)
+
+> This panel shouldn't be accessible in production by visitors or not trusted users. You can create a specific page for this panel, restricted to logged administrators, by using [Pico Users Plugin](https://github.com/nliautaud/pico-users).
+
 
 Similarly, the global debug report that are enabled with the *Debug* setting can be placed in a custom page or in theme with the following tags.
 ```
