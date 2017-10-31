@@ -32,3 +32,5 @@ echo $p01contact->parse('(% contact %)');
 The [plugin settings](settings) are accessible in the GetSimple administration.
 
 When the *Debug* setting is enabled, the debug report is shown before the pages.
+
+![](https://github.com/nliautaud/p01contact/blob/master/images/capture_getsimple_settings.png?raw=true)
