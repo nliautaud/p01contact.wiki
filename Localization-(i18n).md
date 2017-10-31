@@ -1,4 +1,11 @@
-p01contact supports localization of the forms, messages and administrative infos.
+p01contact supports localization of the forms, emails, messages and administrative infos.
+
+Bundled languages : 
+
+> English, French, Italian, Portuguese  
+> Bulgarian, Czech, Danish, Dutch, German, Georgian / Kartuli, Lithuanian, Macedonian,  
+> Norwegian, Polish, Romanian, Russian, Serbian, Slovak, Spanish and Swedish.  
+> [(see language files)](https://github.com/nliautaud/p01contact/tree/master/p01-contact/lang)
 
 Languages are defined by their [ISO 639-1](https://wikipedia.org/wiki/ISO_639-1) two-letters code.
 
@@ -8,28 +15,7 @@ Additionally each form can be called in a distinct language, for example for a m
 
     (% contact fr %)
 
-Bundled languages : 
-
-- English / French (official)
-- Bulgarian
-- Czech
-- Danish
-- German
-- Georgian / Kartuli
-- Italian
-- Lithuanian
-- Macedonian
-- Dutch
-- Norwegian
-- Polish
-- Romanian
-- Russian
-- Slovak
-- Serbian
-- Spanish
-- Swedish
-
-> Some languages files are not up to date for version 1 and 1.1, see [Translations for v1](https://github.com/nliautaud/p01contact/issues/18).
+Some languages files are not up to date for version 1 and 1.1, see [Translations for v1](https://github.com/nliautaud/p01contact/issues/18).
 
 ## Adding a language, improving translations
 
@@ -41,10 +27,11 @@ The two main files that should be used as reference to populate the other langua
 
 The top of the files should contain authors, modified date and compatibility information. Credit yourself here.
 
+The files are in `YAML`. If the sentence is using reserved characters like `:`, the whole string should be wrapped in double quotes `"`.  You should validate your file using a YML validator, for example https://codebeautify.org/yaml-validator.
+
 ### On Github
 
 - Browse to https://github.com/nliautaud/p01contact/tree/master/p01-contact/lang
-> From version 1.1 language files will be defined in `YAML`. Until this version is released, prefer using the 1.1 branch and editing the translations in `yml` files : https://github.com/nliautaud/p01contact/tree/1.1/p01-contact/lang
 - Open a file and use the *Edit this file* button, or create a new file with *Create a new file*.
 - Make changes, describe your modifications and *Commit changes*.
 
