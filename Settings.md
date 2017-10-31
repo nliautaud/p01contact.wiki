@@ -4,7 +4,7 @@ The settings are stored in a `config.json` file. This file shouldn't be edited m
 echo $p01contact->panel();
 ```
 
-This panel is accessible in the supported CMS, see [[GetSimple plugin#configuration]] or [[cPico CMS plugin#configuration]].
+This panel is accessible in the supported CMS, see [[GetSimple plugin#configuration]] or [[Pico CMS plugin#configuration]].
 
 # General configuration
 
