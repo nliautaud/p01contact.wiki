@@ -1,10 +1,10 @@
-The configuration panel containing the following settings is displayed using :
+The settings are stored in a `config.json` file. This file shouldn't be edited manually, as a functional configuration panel can be displayed using :
 
 ```php
 echo $p01contact->panel();
 ```
 
-In GetSimple, access it from the admin panel, in the *Plugins* tab.
+This panel is accessible in the supported CMS, see [[GetSimple plugin#configuration]] or [[cPico CMS plugin#configuration]].
 
 # General configuration
 
@@ -19,7 +19,8 @@ In GetSimple, access it from the admin panel, in the *Plugins* tab.
 
 ## Default language and form language
 
-The default global language is English, or may be set trough code : in GetSimple, the global default language is the system one.
+The default global language is English, or may be set trough code.  
+When used as a CMS plugin, the global default language will match the system one.
 
 Each form can override this setting and be defined to a specific language.
 
@@ -76,4 +77,4 @@ The debug data can be shown with :
 $p01contact->debug();
 ```
 
-In GetSimple, this data is displayed before the page content.
+For CMS, see [[GetSimple plugin#debug]] or  [[Pico CMS plugin#debug]].
