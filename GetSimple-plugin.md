@@ -22,10 +22,12 @@ Reminds you to fill the Meta Description accessible in page options. If you don'
 
 You can use it in components, themes or templates by manipulating the variable `$p01contact`, already initialized. For example, to add a default contact form in your sidebar :
 
+```php
 <?php
 get_component('sidebar');
 echo $p01contact->parse('(% contact %)');
 ?>
+```
 
 ## Configuration
 
