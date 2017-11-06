@@ -1,8 +1,8 @@
-[p01contact](https://github.com/nliautaud/p01contact) is natively a plugin for [Pico CMS](http://picocms.org).
+[p01contact](https://github.com/nliautaud/p01contact), named *Pico Contact*, is natively a plugin for [Pico CMS](http://picocms.org).
 
 ## Installation
 
-Download or clone the repository, then place the `p01-contact/` directory in `plugins/`.
+Download or clone the repository, then place the `p01-contact/` directory in `plugins/`, and rename it `PicoContact`.
 
 ## Usage in pages
 
